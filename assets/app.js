@@ -9,11 +9,12 @@
    const title = card.querySelector(".work-title"), desc = card.querySelector(".work-desc");
    if(title) title.textContent = language === "th" ? title.dataset.th : title.dataset.en;
    if(desc) desc.textContent = language === "th" ? desc.dataset.th : desc.dataset.en;
+   const open=card.querySelector(".work-open"); if(open) open.textContent=language==="th"?"อ่านบทความ ↗":"Read article ↗";
   });
  }
  function renderCard(item){
   const card=document.createElement("a");card.className="work-card";card.href=item.url;card.target="_blank";card.rel="noopener noreferrer";
-  const cat=document.createElement("p");cat.className="work-category";cat.textContent=item.category;
+  const cat=document.createElement("p");cat.className="work-category";cat.textContent=item.category==="SEO & Shopping"?"SEO ARTICLE":item.category.toUpperCase();
   const title=document.createElement("h3");title.className="work-title";title.dataset.en=item.title;title.dataset.th=item.titleTh||item.title;title.textContent=language==="th"?title.dataset.th:title.dataset.en;
   const desc=document.createElement("p");desc.className="work-desc";desc.dataset.en=item.description;desc.dataset.th=item.descriptionTh||item.description;desc.textContent=language==="th"?desc.dataset.th:desc.dataset.en;
   const open=document.createElement("span");open.className="work-open";open.textContent=language==="th"?"อ่านบทความ ↗":"Read article ↗";
